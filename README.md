@@ -2,6 +2,8 @@
 
 A small overlay for Dota 2's Midway of Madness (Dark Carnival), by BYZE.
 
+**Website and download: https://boyzmaker.github.io/z-overlay/**
+
 - **Run**: pick your hero, loadout, souvenir and role, and get a build plan with the reasons for it
 - **Upgrade trees** for all 31 heroes
 - **Shuffle tracker** that follows the prizes in Mystery Shuffle

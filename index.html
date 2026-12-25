@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z: overlay for Dota 2's Midway of Madness</title>
+<meta name="description" content="A free Windows overlay for Midway of Madness: upgrade trees, souvenir advice, build plans for 31 heroes and a Mystery Shuffle tracker.">
+<meta property="og:title" content="Z: overlay for Midway of Madness">
+<meta property="og:description" content="Upgrade trees, souvenir advice, build plans for 31 heroes and a Mystery Shuffle tracker.">
+<meta property="og:image" content="https://boyzmaker.github.io/z-overlay/img/share.jpg">
+<meta property="og:url" content="https://boyzmaker.github.io/z-overlay/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f121a">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0f121a; --panel: #191e2b; --edge: #343c52;
+    --text: #eaeef6; --muted: #a8b2c5; --gold: #f0c85a; --teal: #5adcd2; --ink: #1c160c;
+    --display: "Grenze", Georgia, serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  a { color: var(--teal); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2.7rem, 6.4vw, 4.6rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); }
+  h3 { font-size: 1.1rem; margin: 0 0 4px; }
+  p { margin: 0; max-width: 60ch; text-wrap: pretty; }
+  section { padding-block: clamp(56px, 9vw, 104px); }
+  section + section { border-top: 1px solid var(--edge); }
+
+  header { display: flex; align-items: center; gap: 12px; padding-block: 18px; }
+  header img { width: 40px; height: 40px; border-radius: 8px; }
+  header strong { font: 700 1.6rem/1 var(--display); color: var(--gold); }
+  header nav { margin-left: auto; display: flex; gap: 22px; }
+  header a { color: var(--muted); text-decoration: none; }
+  header a:hover { color: var(--text); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(28px, 5vw, 60px) clamp(56px, 8vw, 96px); }
+  .hero p.lead { margin: 22px 0 32px; font-size: 1.2rem; color: var(--muted); }
+  .btn { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 1.15rem; padding: 14px 28px; border-radius: 10px; text-decoration: none; }
+  .btn:hover { background: #ffdc7c; }
+  .fine { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+  .shot { border-radius: 12px; width: 100%; max-width: 440px; margin-inline: auto; box-shadow: 0 0 0 1px var(--edge), 0 30px 80px -20px #000; }
+
+  /* The same five steps as in the app. */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); margin: 40px 0; padding: 0; }
+  .steps button { position: relative; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 0 2px; }
+  .steps button::before { content: ""; position: absolute; top: 21px; right: calc(50% + 22px); width: calc(100% - 44px); height: 2px; background: var(--edge); }
+  .steps button:first-child::before { display: none; }
+  .steps b { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 8px; border-radius: 50%; border: 2px solid var(--edge); background: var(--panel); }
+  .steps button.done::before, .steps button[aria-selected=true]::before { background: var(--gold); }
+  .steps button.done b { border-color: var(--gold); color: var(--gold); }
+  .steps button[aria-selected=true] { color: var(--text); font-weight: 600; }
+  .steps button[aria-selected=true] b { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .steps button:hover b { border-color: var(--gold); }
+  .step { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+  .step[hidden] { display: none; }
+  .step h3 { font: 700 2rem/1.1 var(--display); color: var(--gold); margin-bottom: 12px; }
+  .step p + p { margin-top: 12px; color: var(--muted); }
+
+  .two { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .two p { margin-top: 18px; color: var(--muted); }
+  .two .shot { max-width: 520px; }
+
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 56px; margin-top: 36px; }
+  .facts p { color: var(--muted); }
+
+  ol.install { list-style: none; counter-reset: n; padding: 0; margin: 36px 0 0; display: grid; gap: 26px; }
+  ol.install li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; }
+  ol.install li::before { content: counter(n); grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); font-weight: 700; }
+  ol.install p { color: var(--muted); grid-column: 2; }
+  .get { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(36px, 6vw, 80px); }
+  table { width: 100%; border-collapse: collapse; margin-top: 36px; }
+  td { padding: 12px 0; border-bottom: 1px solid var(--edge); }
+  td:first-child { width: 84px; }
+  kbd { font: 600 .95rem "Segoe UI", system-ui, sans-serif; background: var(--panel); border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 6px; padding: 3px 10px; }
+  footer { border-top: 1px solid var(--edge); padding-block: 32px 56px; font-size: .92rem; color: var(--muted); }
+  footer p + p { margin-top: 8px; }
+
+  @media (max-width: 800px) {
+    .hero, .step, .two, .facts, .get { grid-template-columns: 1fr; }
+    .steps { font-size: .8rem; }
+    header nav a:not(:last-child) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/icon.png" alt="" width="40" height="40"><strong>Z</strong>
+    <nav><a href="#run">What it does</a><a href="#install">Install</a><a href="https://github.com/boyzmaker/z-overlay/releases">Releases</a></nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1>Know what to pick in Midway of Madness</h1>
+      <p class="lead">Z sits on top of Dota 2 and walks you through a Dark Carnival run: which upgrades to buy, which souvenir to take, and what to build next. It covers all 31 heroes.</p>
+      <a class="btn" href="https://github.com/boyzmaker/z-overlay/releases/latest/download/Z.exe">Download Z for Windows</a>
+      <p class="fine"><span id="version">Latest version</span> · Free · Windows 10 or 11, 64-bit</p>
+    </div>
+    <img class="shot" src="img/loadout.webp" width="720" height="1050" alt="Z showing Lina's upgrade tree: nodes to buy are gold, and the next one has a teal ring.">
+  </div>
+
+  <section id="run">
+    <h2>One run, five steps</h2>
+    <div class="steps" role="tablist" aria-label="Steps of a run">
+      <button role="tab" id="t0" aria-controls="s0" aria-selected="true"><b>1</b>Hero</button>
+      <button role="tab" id="t1" aria-controls="s1" aria-selected="false"><b>2</b>Loadout</button>
+      <button role="tab" id="t2" aria-controls="s2" aria-selected="false"><b>3</b>Souvenir</button>
+      <button role="tab" id="t3" aria-controls="s3" aria-selected="false"><b>4</b>Role</button>
+      <button role="tab" id="t4" aria-controls="s4" aria-selected="false"><b>5</b>Build plan</button>
+    </div>
+    <div class="step" role="tabpanel" id="s0" aria-labelledby="t0">
+      <div><h3>Pick your hero</h3><p>Tap a portrait, or search by name.</p><p>If you connect Z to Dota's own Game State Integration in Settings, your hero is filled in when the run starts.</p></div>
+      <img class="shot" src="img/hero.webp" width="720" height="1050" alt="A grid of hero portraits to choose from.">
+    </div>
+    <div class="step" role="tabpanel" id="s1" aria-labelledby="t1" hidden>
+      <div><h3>Spend your upgrade points</h3><p>Set how many points you have. Gold nodes are the ones to own, and the teal ring is what to buy next.</p><p>The star marks the node that matters most for your hero.</p></div>
+      <img class="shot" src="img/loadout.webp" width="720" height="1050" loading="lazy" alt="Lina's upgrade tree with the nodes to buy in gold.">
+    </div>
+    <div class="step" role="tabpanel" id="s2" aria-labelledby="t2" hidden>
+      <div><h3>Choose a souvenir</h3><p>Tick the ones you're offered, or press Scan to have Z read them off the screen.</p><p>Z ranks them for your hero and says why.</p></div>
+      <img class="shot" src="img/souvenir.webp" width="720" height="1050" loading="lazy" alt="Three offered souvenirs compared, with the best one marked Take this.">
+    </div>
+    <div class="step" role="tabpanel" id="s3" aria-labelledby="t3" hidden>
+      <div><h3>Settle your role</h3><p>Add your allies and Z suggests the job your team is missing, such as wave clear, boss damage or frontline.</p><p>You can always pick another one.</p></div>
+      <img class="shot" src="img/role.webp" width="720" height="1050" loading="lazy" alt="Roles listed best first, with Boss Damage recommended.">
+    </div>
+    <div class="step" role="tabpanel" id="s4" aria-labelledby="t4" hidden>
+      <div><h3>Follow the build plan</h3><p>Items in buying order with their parts and prices, plus skills, augments and souvenirs to look for.</p><p>The plan changes with your souvenir, role and team, and tells you why it was chosen.</p></div>
+      <img class="shot" src="img/plan.webp" width="720" height="1050" loading="lazy" alt="Lina's Laguna Blade build with the reasons for it and the items to buy.">
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Keep your eye on the Life box</h2>
+      <p>Press F7 when the Mystery Shuffle prizes show. Z follows the boxes through all seven shuffles, then labels each prize on its box in the game.</p>
+      <p>Try a practice round first; it uses made-up prizes and needs no match.</p>
+    </div>
+    <img class="shot" src="img/shuffle.webp" width="720" height="626" loading="lazy" alt="A practice round: 24 boxes with prizes, and lines showing which ones trade places.">
+  </section>
+
+  <section>
+    <h2>What Z touches</h2>
+    <div class="facts">
+      <div><h3>It looks at the picture</h3><p>Z reads the image of the Dota window, the way a screenshot would. It doesn't read the game's memory.</p></div>
+      <div><h3>It never plays for you</h3><p>Z sends no clicks or key presses to Dota. It only shows advice.</p></div>
+      <div><h3>One optional file</h3><p>If you press the button for it, Z adds a small Game State Integration file to Dota's folder. That is Valve's own way to share your hero, gold and items.</p></div>
+      <div><h3>One thing online</h3><p>When it starts, Z asks GitHub if there's a new version. You choose when to update, and you can turn the check off.</p></div>
+    </div>
+  </section>
+
+  <section id="install" class="get">
+    <div>
+      <h2>Install</h2>
+      <ol class="install">
+        <li><h3>Download Z.exe</h3><p>Put it in a folder of its own. Your settings are saved next to it.</p></li>
+        <li><h3>Open it</h3><p>Windows may say it protected your PC, because Z isn't signed. If you trust it, choose More info, then Run anyway.</p></li>
+        <li><h3>Start a run</h3><p>Z stays in the system tray, by the clock. Right-click its icon for the menu.</p></li>
+      </ol>
+      <p style="margin-top:36px"><a class="btn" href="https://github.com/boyzmaker/z-overlay/releases/latest/download/Z.exe">Download Z for Windows</a></p>
+    </div>
+    <div>
+      <h2>Keys</h2>
+      <table>
+        <tr><td><kbd>F8</kbd></td><td>Show or hide Z</td></tr>
+        <tr><td><kbd>Home</kbd></td><td>Scan the game</td></tr>
+        <tr><td><kbd>F7</kbd></td><td>Start or stop the shuffle tracker</td></tr>
+      </table>
+      <p class="fine">You can change them in Settings. If they do nothing in Dota, Steam is probably running as administrator. Z tells you and offers a fix.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <p>Made by BYZE. The shuffle tracker is based on <a href="https://github.com/kayadibi1/dota-mystery-shuffle">dota-mystery-shuffle</a> by kayadibi1. <a href="https://github.com/boyzmaker/z-overlay/blob/main/THIRD_PARTY.md">Credits</a></p>
+    <p>A fan project, not made or approved by Valve. Dota 2 and its art belong to Valve Corporation.</p>
+  </footer>
+</div>
+<script>
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function show(n, focus) {
+    tabs.forEach((t, i) => {
+      t.setAttribute('aria-selected', i === n);
+      t.tabIndex = i === n ? 0 : -1;
+      t.classList.toggle('done', i < n);
+      document.getElementById('s' + i).hidden = i !== n;
+    });
+    if (focus) tabs[n].focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
+    });
+  });
+  show(0);
+  // The button always gets the newest file; this only fills in its number and size.
+  fetch('https://api.github.com/repos/boyzmaker/z-overlay/releases/latest')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(r => {
+      const exe = r.assets.find(a => a.name === 'Z.exe');
+      if (exe) document.getElementById('version').textContent =
+        `Version ${r.tag_name.replace(/^v/, '')} · ${(exe.size / 1048576).toFixed(1)} MB`;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
