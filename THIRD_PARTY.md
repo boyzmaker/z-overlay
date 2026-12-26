@@ -28,6 +28,18 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Guides
+
+The Tips page and the favourite augment combos are summed up from these video guides:
+
+- [Every hero's best augment combo](https://www.youtube.com/watch?v=NugjLy7ksIw)
+- [The shop hides Daedalus until you own Crystalys, and 7 more tricks](https://www.youtube.com/watch?v=jOdbo30lOKM)
+- [How to play the Midway of Madness](https://www.youtube.com/watch?v=pnyO5J-Oerc)
+- [Insanity and Cogliacci quick guide](https://www.youtube.com/watch?v=t8wnnVeu9Cg)
+- [Insanity 76 with Windranger](https://www.youtube.com/watch?v=h6ElS6d-FYw)
+- [All 26 antiques](https://www.youtube.com/watch?v=OnBAUDu_YEY)
+- [Every upgrade ranked](https://www.youtube.com/watch?v=09JwjllDY8Y)
+
 ## Dota 2
 
-Dota 2, its hero portraits, item icons and names belong to Valve Corporation. Z is a fan project and is not made or approved by Valve.
+Dota 2, its hero portraits, item, ability and augment icons and names belong to Valve Corporation. Z is a fan project and is not made or approved by Valve.

@@ -83,6 +83,13 @@
   td { padding: 12px 0; border-bottom: 1px solid var(--edge); }
   td:first-child { width: 84px; }
   kbd { font: 600 .95rem "Segoe UI", system-ui, sans-serif; background: var(--panel); border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 6px; padding: 3px 10px; }
+  .new details { border-bottom: 1px solid var(--edge); max-width: 760px; }
+  .new details:first-of-type { margin-top: 24px; }
+  .new summary { cursor: pointer; padding: 14px 0; font-weight: 600; font-size: 1.1rem; }
+  .new summary:hover { color: var(--gold); }
+  .new summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .new ul { margin: 0 0 20px; padding-left: 22px; color: var(--muted); }
+  .new li + li { margin-top: 6px; }
   footer { border-top: 1px solid var(--edge); padding-block: 32px 56px; font-size: .92rem; color: var(--muted); }
   footer p + p { margin-top: 8px; }
 
@@ -98,7 +105,7 @@
 <div class="wrap">
   <header>
     <img src="img/icon.png" alt="" width="40" height="40"><strong>Z</strong>
-    <nav><a href="#run">What it does</a><a href="#install">Install</a><a href="https://github.com/boyzmaker/z-overlay/releases">Releases</a></nav>
+    <nav><a href="#run">What it does</a><a href="#install">Install</a><a href="#new">What's new</a></nav>
   </header>
 
   <main>
@@ -138,7 +145,7 @@
       <img class="shot" src="img/role.webp" width="720" height="1050" loading="lazy" alt="Roles listed best first, with Boss Damage recommended.">
     </div>
     <div class="step" role="tabpanel" id="s4" aria-labelledby="t4" hidden>
-      <div><h3>Follow the build plan</h3><p>Items in buying order with their parts and prices, plus skills, augments and souvenirs to look for.</p><p>The plan changes with your souvenir, role and team, and tells you why it was chosen.</p></div>
+      <div><h3>Follow the build plan</h3><p>Items in buying order with their parts and prices, plus the augments that go with your souvenirs, with their numbers for every rarity.</p><p>The plan changes with your souvenir, role and team, and tells you why it was chosen.</p></div>
       <img class="shot" src="img/plan.webp" width="720" height="1050" loading="lazy" alt="Lina's Laguna Blade build with the reasons for it and the items to buy.">
     </div>
   </section>
@@ -146,7 +153,7 @@
   <section class="two">
     <div>
       <h2>Keep your eye on the Life box</h2>
-      <p>Press F7 when the Mystery Shuffle prizes show. Z follows the boxes through all seven shuffles, then labels each prize on its box in the game.</p>
+      <p>Z reads the sign at the top of the game and starts by itself when Mystery Shuffle comes up. It follows the boxes through all seven shuffles, then labels each prize on its box in the game.</p>
       <p>Try a practice round first; it uses made-up prizes and needs no match.</p>
     </div>
     <img class="shot" src="img/shuffle.webp" width="720" height="626" loading="lazy" alt="A practice round: 24 boxes with prizes, and lines showing which ones trade places.">
@@ -177,10 +184,44 @@
       <table>
         <tr><td><kbd>F8</kbd></td><td>Show or hide Z</td></tr>
         <tr><td><kbd>Home</kbd></td><td>Scan the game</td></tr>
-        <tr><td><kbd>F7</kbd></td><td>Start or stop the shuffle tracker</td></tr>
+        <tr><td><kbd>F7</kbd></td><td>Start or stop the shuffle tracker by hand</td></tr>
       </table>
       <p class="fine">You can change them in Settings. If they do nothing in Dota, Steam is probably running as administrator. Z tells you and offers a fix.</p>
     </div>
+  </section>
+
+  <section id="new" class="new">
+      <h2>What's new</h2>
+      <!-- changelog -->
+      <details open><summary>Z 1.0.3</summary><ul>
+        <li>Augments for your souvenir: the build plan shows the best ones for each souvenir you have, with pictures and the numbers for every rarity</li>
+        <li>When you're offered souvenirs, each one shows its best augment</li>
+        <li>After a scan, Z says which of the augments on your screen to take</li>
+        <li>Codex has a list of every augment in the game, with search</li>
+        <li>Favourite augment combo for each hero, and a Tips page in Codex for the shop, augments, Cogliacci and more</li>
+        <li>Augment numbers updated to the current game version</li>
+        <li>The shuffle tracker starts by itself when the Mystery Shuffle sign comes up, and gets ready when Sideshow 2 is next</li>
+        <li>The shuffle labels come back after you move the camera, scan or minimize the game</li>
+        <li>The tracker reads prizes behind heroes better and keeps up when the game runs slowly</li>
+        <li>This list, on the website and in Settings</li>
+      </ul></details>
+      <details><summary>Z 1.0.2</summary><ul>
+        <li>Fixed: Z could close by itself while scanning the game</li>
+        <li>If a scan fails, Z stays open and tells you why</li>
+        <li>Z no longer starts as administrator every time</li>
+        <li>Settings can copy the crash report, if there is one</li>
+      </ul></details>
+      <details><summary>Z 1.0.1</summary><ul>
+        <li>Cleaner upgrade tree and item list, and the tree marks the next node to buy</li>
+        <li>Items show their parts</li>
+        <li>Newer build data for all 31 heroes</li>
+        <li>Scanning works better</li>
+        <li>Pictures in the souvenir and antique lists</li>
+      </ul></details>
+      <details><summary>Z 1.0.0</summary><ul>
+        <li>First version: guided run, upgrade trees for 31 heroes, build plans, souvenir advice, screen scan and Mystery Shuffle tracker</li>
+      </ul></details>
+      <!-- /changelog -->
   </section>
   </main>
 
