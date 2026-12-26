@@ -1,5 +1,10 @@
 # What's new in Z
 
+## 1.0.4
+
+- Z finds your allies by itself: it recognises the portraits in the top left corner of the game each time it scans, also when you open Z
+- It picks your own hero the same way
+
 ## 1.0.3
 
 - Augments for your souvenir: the build plan shows the best ones for each souvenir you have, with pictures and the numbers for every rarity
