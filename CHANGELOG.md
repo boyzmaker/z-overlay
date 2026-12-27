@@ -1,5 +1,12 @@
 # What's new in Z
 
+## 1.0.5
+
+- If Z's window crashes or freezes, Z now opens it again by itself and draws it with DirectX, which avoids OpenGL graphics driver trouble
+- If it still can't stay open, Z tells you instead of just disappearing
+- The crash report now also says when Z froze or was stopped by another program, and which graphics card it was using
+- Settings has a switch to draw Z with DirectX
+
 ## 1.0.4
 
 - Z finds your allies by itself: it recognises the portraits in the top left corner of the game each time it scans, also when you open Z
