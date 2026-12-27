@@ -1,5 +1,14 @@
 # What's new in Z
 
+## 1.0.6
+
+- Small bar for during a game: your hero, what to buy next and which augment to take. Press the ▬ button at the top, and drag the bar where you like
+- The build plan starts with the one thing to do now, big and with its parts. The reasons are folded away
+- Without the Dota connection you can press "I have it" to move on to the next item
+- Only one Z runs at a time: starting it again shows the open one, and an older copy still in the tray is closed
+- If another program stopped Z, the next start says so and helps you check your antivirus
+- Settings has "Copy the report", which says what Z did lately and why it closed
+
 ## 1.0.5
 
 - If Z's window crashes or freezes, Z now opens it again by itself and draws it with DirectX, which avoids OpenGL graphics driver trouble
