@@ -1,5 +1,12 @@
 # What's new in Z
 
+## 1.0.7
+
+- Z updates itself: it gets a new version when it starts and restarts before you begin. If you're already using it, the new version waits until next time. You can turn this off in Settings
+- Fixed: an update could fail when a file from an earlier update was still in use
+- Only one Z.exe stays in the folder: older downloads next to it, like "Z (1).exe", go to the Recycle Bin, and the newest takes the name Z.exe
+- Opening an old copy by mistake no longer replaces the newer one
+
 ## 1.0.6
 
 - Small bar for during a game: your hero, what to buy next and which augment to take. Press the ▬ button at the top, and drag the bar where you like
